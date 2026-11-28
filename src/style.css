@@ -31,4 +31,25 @@ html[data-season=noel] #cat{width:min(215px,50vw)}
 .grid.facile .lvl{background:var(--green)}.grid.moyen .lvl{background:var(--orange)}.grid.difficile .lvl{background:var(--red)}
 .lvl:disabled{background:#b9b8d9!important;cursor:not-allowed}
 #mute{position:fixed;top:10px;right:10px;border:0;background:#fff;border-radius:50%;width:44px;height:44px;font-size:1.3rem;cursor:pointer;box-shadow:0 2px 8px #0003}
+#menu{position:fixed;top:10px;left:10px;z-index:20;border:0;background:#fff;color:var(--indigo-d);border-radius:50%;width:44px;height:44px;font-size:1.5rem;line-height:1;cursor:pointer;box-shadow:0 2px 8px #0003}
+#menupop{position:fixed;top:62px;left:10px;z-index:20;background:#fff;border-radius:16px;padding:6px;min-width:250px;box-shadow:0 6px 24px #0004}
+.mitem{display:flex;align-items:center;gap:12px;width:100%;border:0;background:none;font:600 1.05rem 'Fredoka',sans-serif;color:var(--indigo-d);padding:12px;border-radius:12px;cursor:pointer;text-align:left}
+.mitem:hover{background:var(--bg)}
+.mitem b{width:28px;height:28px;border-radius:50%;background:var(--indigo);color:#fff;display:grid;place-items:center;flex:none}
+.ntitle{margin:0;text-align:center;font-size:1.5rem}
+.ntitle small{display:block;font-size:1rem;opacity:.75;margin-top:2px}
+.nimg{width:100%;border-radius:18px;box-shadow:0 6px 20px #0003}
+a.btn{display:block;text-align:center;text-decoration:none}
+#shareov{position:fixed;inset:0;z-index:30;background:#000a;display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:16px}
+.sharebox{width:min(520px,100%);display:grid;gap:12px;background:var(--bg);border-radius:22px;padding:14px}
+.sharebox img{width:100%;border-radius:16px;display:block}
+.catbox .chinback{z-index:1}
+.catbox img{z-index:0}
+.catbox>svg:not(.chinback){z-index:2}
+@media (prefers-color-scheme:dark){
+  #menu,#menupop{background:#24233d;color:#f1f0ff}
+  .mitem{color:#f1f0ff}
+  .mitem:hover{background:#38365a}
+  .sharebox{background:#24233d}
+}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
