@@ -17,3 +17,5 @@ export async function loadUpdate(): Promise<Update> {
   } catch { /* version intégrée */ }
   return FALLBACK;
 }
+
+// Contrôle temporaire du build.
