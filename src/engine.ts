@@ -133,7 +133,7 @@ export function getLevels(cat: Category, d: Difficulty): Question[] {
   const n = levelCount(cat);
   if (cat !== 'mix') return base(cat, d).slice(0, n);
   const order = ['maths', 'francais', 'enigmes'] as const;
-  return Array.from({ length: n }, (_, i) => base(order[i % 3], d)[Math.floor(i / 3)]);
+  return Array.from({ length: n }, (_, i) => base(order[i % 3], d)[i]);
 }
 
 // ---------- Progression (localStorage) : clés inchangées, rien n'est réinitialisé ----------
