@@ -9,6 +9,7 @@ export interface Theme {
   eyes: { cx: number; cy: number; rx: number; ry: number }[];
   lidColor: string; lidLine: string;
   mouth: { cx: number; cy: number; rx: number; ry: number; originY: number; fill: string };
+  chin?: { cx: number; cy: number; rx: number; ry: number; fill: string };
 }
 
 const BASE = { w: 750, h: 820, lidColor: '#f5dba8', lidLine: '#4a2a15' };
@@ -18,6 +19,7 @@ export const THEMES: Record<Season, Theme> = {
     ...BASE, season: 'default', ready: true, cat: 'cat.png', logo: 'logo.jpg',
     eyes: [{ cx: 205, cy: 272, rx: 54, ry: 49 }, { cx: 405, cy: 272, rx: 54, ry: 49 }],
     mouth: { cx: 305, cy: 412, rx: 56, ry: 34, originY: 388, fill: '#faf9f2' },
+    chin: { cx: 305, cy: 418, rx: 172, ry: 58, fill: '#faf9f2' },
   },
   // Calibré sur cat-halloween.png (588 × 664, fond retiré) — coordonnées dans cette image.
   halloween: {
