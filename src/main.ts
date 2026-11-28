@@ -4,7 +4,7 @@ import './style.css';
 import gsap from 'gsap';
 import { Mascot, wait } from './mascot';
 import { sfx, sound } from './audio';
-import { Category, Difficulty, MAX_LEVELS } from './data/types';
+import { Category, Difficulty } from './data/types';
 import { currentTheme } from './seasons';
 import { getLevels, getProgress, saveResult } from './engine';
 import { openShare } from './share';
