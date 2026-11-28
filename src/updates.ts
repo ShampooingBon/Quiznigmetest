@@ -18,4 +18,3 @@ export async function loadUpdate(): Promise<Update> {
   return FALLBACK;
 }
 
-// Contrôle temporaire du build.
