@@ -2,7 +2,7 @@ import gsap from 'gsap';
 import type { Theme } from './seasons';
 
 export const wait = (ms: number) => new Promise<void>(r => setTimeout(r, ms));
-const REST = 0.4;   // bouche presque fermée au repos
+const REST = 1;   // = sourire exact de l'image originale
 
 /** Le chat est l'image fournie, JAMAIS redessinée : les paupières et la mâchoire sont des
  *  calques qui réutilisent les pixels de l'image (clip + étirement) pour animer. */
@@ -17,9 +17,13 @@ export class Mascot {
     const clips = th.eyes.map((e, i) => `<clipPath id="e${i}"><ellipse cx="${e.cx}" cy="${e.cy}" rx="${e.rx}" ry="${e.ry}"/></clipPath>`).join('');
     const lids = th.eyes.map((e, i) => { const x = e.cx - e.rx - 10, w = 2 * e.rx + 20, y = e.cy - e.ry - 8, h = 2 * e.ry + 16;
       return `<g clip-path="url(#e${i})"><g class="lid"><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${th.lidColor}"/><rect x="${x}" y="${y + h - 7}" width="${w}" height="7" fill="${th.lidLine}"/></g></g>`; }).join('');
+    const dbg = new URLSearchParams(location.search).has('debug')
+      ? [...th.eyes, m].map(e => `<ellipse cx="${e.cx}" cy="${e.cy}" rx="${e.rx}" ry="${e.ry}" fill="none" stroke="#f0f" stroke-width="2"/>`).join('')
+        + `<line x1="${m.cx - m.rx}" x2="${m.cx + m.rx}" y1="${m.originY}" y2="${m.originY}" stroke="#0af" stroke-width="2"/>`
+      : '';
     root.innerHTML = `<div class="catbox" style="aspect-ratio:${th.w}/${th.h}">${back}<img src="${IMG}" alt="Mascotte de Quiznigme" draggable="false"/>
 <svg viewBox="0 0 ${th.w} ${th.h}" aria-hidden="true"><defs><clipPath id="cm"><ellipse cx="${m.cx}" cy="${m.cy}" rx="${m.rx}" ry="${m.ry}"/></clipPath>${clips}</defs>
-<g clip-path="url(#cm)"><rect x="${m.cx - m.rx - 10}" y="${m.originY - 18}" width="${2 * m.rx + 20}" height="${2 * m.ry + 30}" fill="${m.fill}"/><image class="jaw" href="${IMG}" width="${th.w}" height="${th.h}"/></g>${lids}</svg></div>`;
+<g clip-path="url(#cm)"><rect x="${m.cx - m.rx - 10}" y="${m.originY - 18}" width="${2 * m.rx + 20}" height="${2 * m.ry + 30}" fill="${m.fill}"/><image class="jaw" href="${IMG}" width="${th.w}" height="${th.h}"/></g>${lids}${dbg}</svg></div>`;
     this.originY = m.originY; this.cx = m.cx; this.lid = th.eyes[0].ry * 2 + 20;
     this.jaw = root.querySelector('.jaw')!;
     this.lids = [...root.querySelectorAll<SVGElement>('.lid')];
@@ -46,7 +50,7 @@ export class Mascot {
       if (id !== this.run) return;
       if (this.skipping) { el.textContent = text; break; }
       const ch = text[i]; el.textContent += ch;
-      const open = /[\p{L}\p{N}]/u.test(ch) ? 0.55 + Math.random() * 0.6 : REST;
+      const open = /[\p{L}\p{N}]/u.test(ch) ? 1.03 + Math.random() * 0.17 : REST;
       gsap.to(this.jaw, { scaleY: open, duration: 0.06, overwrite: true });
       await wait(/[.,!?:]/.test(ch) ? speed * 4 : speed);
     }
