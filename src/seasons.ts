@@ -30,10 +30,10 @@ export const THEMES: Record<Season, Theme> = {
   },
   // Calibré sur cat-noel.png (571 × 720, fond retiré).
   noel: {
-    ...BASE, season: 'noel', ready: true, cat: 'cat-noel.png', logo: 'logo-noel.jpg', w: 720, h: 720,
+    ...BASE, season: 'noel', ready: true, cat: 'cat-noel.png', logo: 'logo-noel.jpg', w: 571, h: 720,
     lidColor: '#f7dfaa',
-    eyes: [{ cx: 273, cy: 238, rx: 42, ry: 39 }, { cx: 415, cy: 238, rx: 42, ry: 39 }],
-    mouth: { cx: 345, cy: 340, rx: 50, ry: 36, originY: 318, fill: '#faf9f4' },
+    eyes: [{ cx: 118, cy: 237, rx: 32, ry: 29 }, { cx: 262, cy: 236, rx: 33, ry: 29 }],
+    mouth: { cx: 184, cy: 332, rx: 44, ry: 27, originY: 308, fill: '#faf9f4' },
   },
 };
 
