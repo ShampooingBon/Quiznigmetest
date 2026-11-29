@@ -18,7 +18,7 @@ export const THEMES: Record<Season, Theme> = {
   default: {
     ...BASE, season: 'default', ready: true, cat: 'cat.png', logo: 'logo.jpg',
     eyes: [{ cx: 205, cy: 272, rx: 54, ry: 49 }, { cx: 405, cy: 272, rx: 54, ry: 49 }],
-    mouth: { cx: 305, cy: 412, rx: 56, ry: 34, originY: 388, fill: '#faf9f2' },
+    mouth: { cx: 305, cy: 416, rx: 56, ry: 42, originY: 388, fill: '#faf9f2' },
     chin: { cx: 305, cy: 418, rx: 172, ry: 58, fill: '#faf9f2' },
   },
   // Calibré sur cat-halloween.png (588 × 664, fond retiré) — coordonnées dans cette image.
@@ -26,14 +26,14 @@ export const THEMES: Record<Season, Theme> = {
     ...BASE, season: 'halloween', ready: true, cat: 'cat-halloween.png', logo: 'logo-halloween.jpg', w: 588, h: 664,
     lidColor: '#f7dfaa',
     eyes: [{ cx: 231, cy: 253, rx: 31, ry: 29 }, { cx: 369, cy: 253, rx: 32, ry: 29 }],
-    mouth: { cx: 302, cy: 350, rx: 42, ry: 26, originY: 333, fill: '#faf9f4' },
+    mouth: { cx: 302, cy: 354, rx: 42, ry: 34, originY: 333, fill: '#faf9f4' },
   },
   // Calibré sur cat-noel.png (571 × 720, fond retiré).
   noel: {
-    ...BASE, season: 'noel', ready: true, cat: 'cat-noel.png', logo: 'logo-noel.jpg', w: 571, h: 720,
+    ...BASE, season: 'noel', ready: true, cat: 'cat-noel.png', logo: 'logo-noel.jpg', w: 720, h: 720,
     lidColor: '#f7dfaa',
-    eyes: [{ cx: 118, cy: 237, rx: 32, ry: 29 }, { cx: 262, cy: 236, rx: 33, ry: 29 }],
-    mouth: { cx: 184, cy: 332, rx: 44, ry: 27, originY: 308, fill: '#faf9f4' },
+    eyes: [{ cx: 273, cy: 238, rx: 42, ry: 39 }, { cx: 415, cy: 238, rx: 42, ry: 39 }],
+    mouth: { cx: 345, cy: 340, rx: 50, ry: 36, originY: 318, fill: '#faf9f4' },
   },
 };
 
