@@ -6,6 +6,7 @@ import { Mascot, wait } from './mascot';
 import { sfx, sound } from './audio';
 import { Category, Difficulty } from './data/types';
 import { currentTheme } from './seasons';
+import { SKIP_LOGIN } from './flags';
 import { getLevels, getProgress, saveResult } from './engine';
 import { openShare } from './share';
 import { loadUpdate, fmtDate } from './updates';
@@ -151,7 +152,7 @@ async function openNotes(): Promise<void> {
   stage.innerHTML = ''; bar.textContent = '';
   const u = await loadUpdate(); if (my !== nav) return;
   const head = document.createElement('h2'); head.className = 'ntitle'; head.textContent = 'Notes de mise à jour';
-  const sub = document.createElement('small'); sub.textContent = u.name + ' · ' + fmtDate(u.date); head.append(sub);
+  const sub = document.createElement('small'); sub.textContent = `Mise à jour faite le ${fmtDate(u.date)}`; head.append(sub);
   stage.append(head);
   await say(u.say); if (my !== nav) return;
   const src = import.meta.env.BASE_URL + u.image;
@@ -169,3 +170,11 @@ $('go').onclick = async () => {
   gsap.from('#game', { opacity: 0, duration: 0.4 });
   void home(true);
 };
+
+
+// Mode sans compte : démarre directement le jeu et conserve la progression locale.
+if (SKIP_LOGIN) {
+  $('splash').hidden = true;
+  $('game').hidden = false;
+  void home(true);
+}
