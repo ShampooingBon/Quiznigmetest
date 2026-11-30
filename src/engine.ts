@@ -127,16 +127,20 @@ function mathsList(d: Difficulty): Question[] {
 const cache = new Map<string, Question[]>();
 function base(cat: Exclude<Category, 'mix'>, d: Difficulty): Question[] {
   const k = cat + d; if (cache.has(k)) return cache.get(k)!;
-  const l = cat === 'maths' ? mathsList(d)
-    : fromRows(cat === 'francais' ? [...francais[d], ...francaisPlus[d]] : [...enigmes[d], ...enigmesPlus[d]]);
+  let l: Question[];
+  if (cat === 'maths') l = mathsList(d);
+  else if (cat === 'francais') l = fromRows([...francais[d], ...francaisPlus[d]]);
+  else if (cat === 'enigmes') l = fromRows([...enigmes[d], ...enigmesPlus[d]]);
+  else if (cat === 'histoire') l = fromRows(histoire[d]);
+  else l = fromRows(sport[d]);
   cache.set(k, l); return l;
 }
-/** Niveaux d'un jeu. « mix » alterne maths → français → énigmes. */
+/** Niveaux d'un jeu. « mix » alterne les 5 matières. */
 export function getLevels(cat: Category, d: Difficulty): Question[] {
   const n = levelCount(cat);
   if (cat !== 'mix') return base(cat, d).slice(0, n);
-  const order = ['maths', 'francais', 'enigmes'] as const;
-  return Array.from({ length: n }, (_, i) => base(order[i % 3], d)[i]);
+  const order = ['maths', 'francais', 'enigmes', 'histoire', 'sport'] as const;
+  return Array.from({ length: n }, (_, i) => base(order[i % 5], d)[i]);
 }
 
 // ---------- Progression (localStorage) : clés inchangées, rien n'est réinitialisé ----------
