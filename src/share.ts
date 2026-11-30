@@ -2,7 +2,14 @@ import { Category, Difficulty, levelCount } from './data/types';
 import { getProgress } from './engine';
 import { sfx } from './audio';
 
-const CATS: [Category, string][] = [['maths', 'Mathématiques'], ['francais', 'Français'], ['enigmes', 'Énigmes'], ['mix', 'Tout mélangé']];
+const CATS: [Category, string][] = [
+  ['maths', 'Mathématiques'],
+  ['francais', 'Français'],
+  ['enigmes', 'Énigmes'],
+  ['histoire', 'Histoire'],
+  ['sport', 'Sport'],
+  ['mix', 'Tout mélangé']
+];
 const DIFFS: [Difficulty, string, string][] = [['facile', 'Facile', '#2e9e5b'], ['moyen', 'Moyen', '#f08a1c'], ['difficile', 'Difficile', '#d93a3a']];
 
 export interface Stat { cat: Category; diff: Difficulty; done: number; total: number; stars: number; }
@@ -20,14 +27,14 @@ export function collectStats(): Stat[] {
 
 async function render(stats: Stat[]): Promise<HTMLCanvasElement> {
   try { await document.fonts.load('600 40px Fredoka'); } catch { /* police système */ }
-  const W = 1080, H = 1640, c = document.createElement('canvas'); c.width = W; c.height = H;
+  const W = 1080, H = 2220, c = document.createElement('canvas'); c.width = W; c.height = H;
   const x = c.getContext('2d')!;
   const F = (px: number) => `600 ${px}px Fredoka, system-ui, sans-serif`;
   const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#4338ca'); g.addColorStop(1, '#2b2780');
   x.fillStyle = g; x.fillRect(0, 0, W, H);
   x.fillStyle = 'rgba(255,255,255,0.06)';
   x.beginPath(); x.arc(940, 120, 220, 0, Math.PI * 2); x.fill();
-  x.beginPath(); x.arc(100, 1500, 260, 0, Math.PI * 2); x.fill();
+  x.beginPath(); x.arc(100, H - 140, 260, 0, Math.PI * 2); x.fill();
 
   x.textAlign = 'center';
   x.fillStyle = '#fff'; x.font = F(92); x.fillText('Quiznigme', W / 2, 130);
