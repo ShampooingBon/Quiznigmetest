@@ -37,7 +37,9 @@ const CATS: Opt<Category>[] = [
   { id: 'maths', label: 'Mathématiques', cls: 'indigo', deco: '+ − × =' },
   { id: 'francais', label: 'Français', cls: 'indigo', deco: '📖 abc' },
   { id: 'enigmes', label: 'Énigmes', cls: 'indigo', deco: '? ? ?' },
-  { id: 'mix', label: 'Tout mélangé', cls: 'indigo', deco: '+ ? 📖 A' },
+  { id: 'histoire', label: 'Histoire', cls: 'indigo', deco: '🏛️ 📜' },
+  { id: 'sport', label: 'Sport', cls: 'indigo', deco: '🏆 ⚽' },
+  { id: 'mix', label: 'Tout mélangé', cls: 'indigo', deco: '+ ? 📖 🏛️' },
 ];
 const DIFFS: Opt<Difficulty>[] = [
   { id: 'facile', label: 'Facile', cls: 'green' },
