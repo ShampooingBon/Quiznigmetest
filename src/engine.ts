@@ -3,7 +3,10 @@ import { francais } from './data/francais';
 import { francaisPlus } from './data/francais-plus';
 import { enigmes } from './data/enigmes';
 import { enigmesPlus } from './data/enigmes-plus';
+import { histoire } from './data/histoire';
+import { sport } from './data/sport';
 import type { Row } from './data/francais';
+
 
 /** Générateur pseudo-aléatoire déterministe : un niveau donne toujours la même question. */
 const rng = (seed: number) => () => {
